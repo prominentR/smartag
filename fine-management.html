@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTag - Fine Management</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/vehicle-identification.css">
+    <link rel="stylesheet" href="css/workspace.css">
+    <link rel="stylesheet" href="css/app.css">
+    <script src="app-config.js" defer></script>
+    <script src="js/bootstrap.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/fine-management.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="identification-page">
+        <aside class="identification-sidebar">
+            <p class="brand">Smart<span>Tag</span></p>
+            <p class="tagline">SMARTER ROADS. SAFER JOURNEYS.</p>
+            <nav class="identification-navigation" aria-label="Main navigation">
+                <a href="vehicle-identification.html">Vehicle identification</a>
+                <a href="insurance-verification.html">Insurance verification</a>
+                <a href="case-management.html">Case management</a>
+                <a href="fine-management.html" aria-current="page">Fine management</a>
+                <a href="notifications.html">Notifications</a>
+                <a href="dashboard-audit.html">Dashboard &amp; audit</a>
+                <a href="index.html" id="sign-out-link">Sign out</a>
+            </nav>
+            <p class="sidebar-description">
+                Connected to MongoDB Atlas through the SmartTag backend.
+            </p>
+        </aside>
+
+        <main class="identification-content" id="main-content">
+            <header class="identification-heading">
+                <div>
+                    <p class="workspace-label">FASTAG WORKSPACE</p>
+                    <h1>Fine management</h1>
+                    <p>Officer approval first. Authorized enforcement second.</p>
+                </div>
+                <span class="checkpoint-label">NH-48 checkpoint</span>
+            </header>
+            <p class="preview-notice" id="workspace-notice">Checking your sign-in...</p>
+            <p id="page-message" class="app-feedback" role="status" aria-live="polite"></p>
+            <noscript>Enable JavaScript to load records.</noscript>
+
+            <div class="identification-cards">
+                <section class="identification-card" aria-labelledby="fine-heading">
+                    <h2 id="fine-heading">Stored approved fines</h2>
+                    <p class="card-description">Read-only synthetic records following authorized approval.</p>
+                    <div class="table-wrap">
+                        <table>
+                            <caption>Demo enforcement references</caption>
+                            <thead><tr><th scope="col">Fine</th><th scope="col">Case</th><th scope="col">Vehicle</th><th scope="col">Status</th></tr></thead>
+                            <tbody id="fine-table-body"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="identification-card" id="fine-detail-card" aria-labelledby="tracking-heading" hidden>
+                    <h2 id="tracking-heading">Fine details</h2>
+                    <div class="identification-fields">
+                        <label for="fine-select">Select a fine</label>
+                        <select id="fine-select"></select>
+                    </div>
+                    <div class="section-heading">
+                        <h3 id="fine-reference"></h3>
+                        <span class="status status-neutral" id="fine-status"></span>
+                    </div>
+                    <dl class="vehicle-details" id="fine-record">
+                        <div><dt>Case</dt><dd id="fine-case"></dd></div>
+                        <div><dt>Vehicle</dt><dd id="fine-vehicle"></dd></div>
+                        <div><dt>Liable party</dt><dd id="fine-liable-party"></dd></div>
+                        <div><dt>Violation</dt><dd id="fine-violation"></dd></div>
+                        <div><dt>Amount</dt><dd id="fine-amount"></dd></div>
+                        <div><dt>Approved by</dt><dd id="fine-approved-by"></dd></div>
+                        <div><dt>Approved at</dt><dd id="fine-approved-at"></dd></div>
+                        <div><dt>Demo issuance</dt><dd id="fine-issued-at"></dd></div>
+                        <div><dt>Payment</dt><dd id="fine-payment"></dd></div>
+                    </dl>
+                    <a class="text-link card-action" href="notifications.html">View stored delivery activity</a>
+                </section>
+            </div>
+
+            <p class="demo-note">
+                <strong>No automatic money deduction or real issuance.</strong> FASTag identifies the vehicle;
+                it is not used to deduct this fine. No amount is invented. Use official payment and appeal
+                channels. Missing records, service failures, and notification retries never create a fine.
+            </p>
+
+            <div class="page-actions">
+                <a class="text-link" href="case-management.html">Back to case management</a>
+                <a class="text-link" href="notifications.html">Next: Notifications</a>
+            </div>
+            <footer class="identification-footer">SmartTag &middot; Fine Management &middot; Synthetic MongoDB demo</footer>
+        </main>
+    </div>
+</body>
+</html>
